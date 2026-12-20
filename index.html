@@ -82,7 +82,7 @@ const projects=[
 [16,'Ganjlik Garden Residence','Baku · AIREX 2026',94,'A','Exhibition screening. A morning at home, a walk through the gardens and an aerial view that places the residence in Baku.','Выставочный показ. От утреннего света в квартире через двор и сад выходим на панораму Баку.'],
 [56,'Liman Estate','The Bay',28,'A','The route starts above the bay and ends at the water’s edge with a couple looking out to sea.','Начинаем над бухтой и спускаемся к воде. К финалу вместо панорамы города в кадре остаются только руки пары.'],
 [14,'Deluxe • Sea Breeze','Summer club',40,'A','A skydive opens a day at the resort. The pace shifts from court to pool to a dance at dusk.','День на курорте начинается с прыжка с парашютом. Темп меняется от игры на корте до вечернего танца у бассейна.'],
-[57,'Breakfast','Lifestyle vignette',20,'S','A family breakfast told through hands, glances and the small rituals around the table.','Семейный завтрак в деталях. Отец разрезает круассан, а за столом дети переглядываются.'],
+[57,'Breakfast','Lifestyle vignette',20,'A','A family breakfast told through hands, glances and the small rituals around the table.','Семейный завтрак в деталях. Отец разрезает круассан, а за столом дети переглядываются.'],
 [54,'Departure','Narrative · Scope',64,'S','Two journeys through a period city, linked by train windows, passing cars and a bright coral dress.','Две линии в городе прошлого. Окна поездов, проезжающие машины и коралловое платье связывают героев.'],
 [55,'Liman Estate','Bay · Alternate cut',23,'A','A shorter holiday cut ends on the star at the top of the tree.','Короткая версия новогоднего пролёта. Последний кадр оставлен героям, которые устанавливают звезду на ёлку.'],
 [40,'Liman Estate','Winter Promenade',71,'A','A winter walk along the waterfront, from the first snowfall to the lights in the windows.','Зимняя прогулка по набережной. Дневные планы сменяются вечерними, камера уходит с улицы в тёплый свет квартир.'],
@@ -120,7 +120,7 @@ const projects=[
 const extras=[[70,'Beverage concept','3D animatic',12,'C','Timing, camera and product geometry.','Тайминг, камера и геометрия продукта.'],[69,'SOI99','Flight previs',20,'C','A 3D motion study exploring flight, turns and staging.','3D-аниматик: полёт, повороты и постановка движения.'],[72,'CYBER / FPV','ARTWORK · 3D animatic',20,'C','Motorcycle chase — camera path and staging study.','Погоня на мотоцикле: раскадровка и движение камеры.'],[76,'CYBER / FPV','ARTWORK · Final film',20,'C','Final motorcycle chase.','Финальная мотоциклетная погоня.']]
 const $=s=>document.querySelector(s),bg=$('#bg'),p=$('#player'),d=$('dialog'),grid=$('.grid')
 let ru=false,cat='',active,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches
-const tr=(en,r)=>ru?r:en, list=()=>cat===''?[35,40,56,52,16,42,2,3,45,63,15,1,14,62].map(byId):projects.filter(a=>![8,25,37,54,55,60,61,66].includes(a[0])&&(cat==='*'||(cat==='K'?!a[4].includes('A'):a[4].includes(cat)))).sort((a,b)=>{const order=[77,7,68,71,67,13,18,65];const rank=x=>{const k=order.indexOf(x[0]);return k<0?100:k};return rank(a)-rank(b)}),labels=[['','Real estate','Недвижимость'],['K','Art & brands','Арт и бренды'],['*','All work','Все работы']]
+const tr=(en,r)=>ru?r:en, list=()=>cat===''?[35,40,56,52,16,42,2,3,45,63,15,1,14,57].map(byId):projects.filter(a=>![8,25,37,54,55,60,61,66].includes(a[0])&&(cat==='*'||(cat==='K'?!a[4].includes('A'):a[4].includes(cat)))).sort((a,b)=>{const order=[77,7,68,71,67,13,18,65];const rank=x=>{const k=order.indexOf(x[0]);return k<0?100:k};return rank(a)-rank(b)}),labels=[['','Real estate','Недвижимость'],['K','Art & brands','Арт и бренды'],['*','All work','Все работы']]
 function byId(n){return [...projects,...extras].find(x=>x[0]===n)}
 const families=[[71,69],[68,70],[76,72],[60,61],[35,56,17,52,40,5,45],[13,18],[3,14,2,1]]
 const family=n=>families.find(f=>f.includes(n))||[n]
@@ -141,8 +141,8 @@ $('#heading').innerHTML=(cat==='*'?tr('Film <i>index</i>','Все <i>работ�
 $('#expo').textContent=''; document.querySelectorAll('[data-en][data-ru]').forEach(el=>el.textContent=tr(el.dataset.en,el.dataset.ru))
 $('.work-kicker').textContent=cat===''?tr('REAL ESTATE / COMMERCIAL FILMS','НЕДВИЖИМОСТЬ / КОММЕРЧЕСКИЕ ФИЛЬМЫ'):cat==='K'?tr('ARTWORK / BRAND FILMS','АРТ / БРЕНДЫ'):tr('FILM INDEX / ALL WORK','КАТАЛОГ / ВСЕ РАБОТЫ'); $('#bio').innerHTML=tr('<p>I direct cinematic AI films for real estate developers and commercial brands. Grounded in hands-on live-action production, lighting and cinematography, I take each project from concept and 3D previs to final cut.</p><p>Open to projects of any scale.</p>','<p>AI-режиссёр с практическим опытом работы на съёмочной площадке, со светом и камерой. Создаю кинематографичные фильмы для застройщиков и брендов: от концепции и 3D-аниматика до финального видео.</p>')
 $('.filters').replaceChildren(...labels.map(([v,a,b])=>{let el=document.createElement('button');el.textContent=tr(a,b);el.className=cat===v?'on':'';el.setAttribute('aria-pressed',cat===v);el.onclick=()=>{cat=v;draw()};return el}))
-let l=list(),wide=l.filter(a=>!a[4].includes('R')),vert=l.filter(a=>a[4].includes('R'));grid.replaceChildren();grid.className='grid '+(cat===''?'selected':'');$(".hero .tag").textContent=tr("Selected work ↓","Работы ↓")
-for(let group of (cat===''?[wide.slice(0,2),vert.slice(0,3),wide.slice(2,5),wide.slice(5),vert.slice(3).filter(a=>a[0]!==1&&a[0]!==62),[byId(1),byId(62)]]:[wide,vert])){let count=group.length%3===1?4:group.length%3===2?2:0
+let l=list(),wide=l.filter(a=>!a[4].includes('R')&&(cat!==''||a[0]!==57)),vert=l.filter(a=>a[4].includes('R'));grid.replaceChildren();grid.className='grid '+(cat===''?'selected':'');$(".hero .tag").textContent=tr("Selected work ↓","Работы ↓")
+for(let group of (cat===''?[wide.slice(0,2),vert.slice(0,3),wide.slice(2,5),wide.slice(5),vert.slice(3).filter(a=>a[0]!==1),[byId(1),byId(57)]]:[wide,vert])){let count=group.length%3===1?4:group.length%3===2?2:0
 group.forEach((a,j)=>{let [id,name,sub,t]=a,card=document.createElement('button');card.className='card '+(j<count?'big ':'')+(a[4].includes('R')?'portrait':'');card.innerHTML='<div class="frame"><img loading="lazy" alt="" src="'+id+'.jpg"><time>'+String(Math.floor(t/60)).padStart(2,0)+':'+String(t%60).padStart(2,0)+'</time></div><div class="line">'+name+'<span>↗</span></div><div class="tag">'+sub+'</div>';card.dataset.film=id;card.onclick=()=>show(a);if(id===48){card.querySelector('.tag').textContent=tr('MOD 25  /  Final ↔ 3D animatic','MOD 25  /  Финал ↔ 3D-аниматик')}else if(cat===''&&family(id)[0]===id&&family(id).length>1){let tag=card.querySelector('.tag');tag.textContent+='  /  '+family(id).length+tr(' films',' видео')}grid.append(card)})}
 }
 const source=id=>id+'.mp4'
@@ -395,12 +395,12 @@ body{background:#101d2b}
 .cine-field{opacity:.82;mask-image:linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent)}.cine-field canvas{mask-image:radial-gradient(ellipse 100% 82% at 50% 50%,#000 24%,#000a 72%,transparent 100%);height:min(100svh,850px)}
 </style><style>.musiccredit{font:10px/1.5 monospace;color:#bbc7d1;opacity:.75;letter-spacing:.015em}.musiccredit a{font:inherit;color:inherit;text-decoration:underline}footer{flex-wrap:wrap}</style>
 <style>
-#films .grid.selected .card[data-film="1"],#films .grid.selected .card[data-film="62"]{grid-column:span 3!important}
-#films .grid.selected .card[data-film="1"] .frame,#films .grid.selected .card[data-film="62"] .frame{aspect-ratio:4/5!important}
-#films .grid.selected .card[data-film="62"] .tag{color:#c1d9ef}
+#films .grid.selected .card[data-film="1"],#films .grid.selected .card[data-film="57"]{grid-column:span 3!important}
+#films .grid.selected .card[data-film="1"] .frame,#films .grid.selected .card[data-film="57"] .frame{aspect-ratio:4/5!important}
+#films .grid.selected .card[data-film="57"] .tag{color:#c1d9ef}
 #films,#about,section.previs-section,section.expo-feature{background-color:#132230!important;background-image:radial-gradient(ellipse at var(--scene-x) var(--scene-y),#4c768e42,transparent 78%),linear-gradient(135deg,#101c2b,#263d50 54%,#142738)!important}
 .cine-field{opacity:.65}.cine-field canvas{mask-image:radial-gradient(ellipse 100% 90% at 50% 47%,#000 20%,#000b 80%,transparent 100%)}
-@media(max-width:720px){#films .grid.selected .card[data-film="1"],#films .grid.selected .card[data-film="62"]{grid-column:span 3!important}}
+@media(max-width:720px){#films .grid.selected .card[data-film="1"],#films .grid.selected .card[data-film="57"]{grid-column:span 3!important}}
 </style><style>
 .compare-projects{display:flex!important;gap:8px;flex-wrap:wrap}
 .compare-projects button,.cmp-toolbar button,.play,.work-link,.process-skip{background:linear-gradient(140deg,#e2efff20,#b5ccdc08 45%,#7d92aa1a)!important;border:1px solid #dfeeff44!important;box-shadow:inset 0 1px 0 #ffffff2b,0 8px 25px #020b1a38;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-radius:13px!important}
@@ -409,7 +409,7 @@ body{background:#101d2b}
 .compare-frame.final-only + .cmp-toolbar{display:none!important}
 .compare-frame.final-only #cmpFinal{z-index:5;clip-path:none!important;pointer-events:auto}
 #films .grid.selected .card[data-film="1"]{grid-column:1 / span 3!important}
-#films .grid.selected .card[data-film="62"]{grid-column:4 / span 3!important}
+#films .grid.selected .card[data-film="57"]{grid-column:4 / span 3!important}
 .cine-field{opacity:.88!important}.cine-field canvas{mask-image:radial-gradient(ellipse 95% 76% at 52% 48%,#000 15%,#000c 68%,transparent 100%)!important}
 </style><style>#films,#about,section.previs-section,section.expo-feature{background-color:#101a25!important;background-image:radial-gradient(ellipse 65% 80% at var(--scene-x) var(--scene-y),#a6694340,transparent 72%),radial-gradient(ellipse at 83% 22%,#5d7b9d42,transparent 65%),linear-gradient(128deg,#101a25,#222c39 52%,#15202c)!important}.cine-field{opacity:.68!important}.cine-field canvas{mask-image:radial-gradient(ellipse 100% 80% at 50% 50%,#000 8%,#000a 68%,transparent 100%)!important}</style><style>
 #about #bio,#about #bio p,#about .tag{color:#e2eafa!important;text-shadow:0 2px 14px #0c152580}
